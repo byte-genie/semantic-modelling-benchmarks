@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+data
+runs
+models
+results
+docs
+llms.txt
+__pycache__
+.pytest_cache
+.DS_Store

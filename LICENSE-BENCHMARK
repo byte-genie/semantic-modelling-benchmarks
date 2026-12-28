@@ -1,0 +1,65 @@
+ByteGenie Benchmark Dataset & Evaluation License
+================================================
+
+Copyright (c) 2026 ByteGenie. All rights reserved.
+
+Scope
+-----
+This license governs all benchmark datasets, schemas, synthetic table files,
+business metric specifications (`business-rules.md`), natural-language
+questions (`questions.py`), encrypted reference bundles (`gold_answers.enc`),
+decryption keys (`SMBENCH_GOLD_KEY`), rollout records (`runs/`), and published
+results (`results/`, `docs/assets/`) in this repository (collectively, the
+"Benchmark Materials").
+
+Evaluation harness software (`src/`, `scripts/`, `tests/`, `Dockerfile.agent`,
+and `compose.yaml`) is licensed separately under the Apache License, Version
+2.0 (see `LICENSE`).
+
+1. Base License: CC BY-NC-ND 4.0
+--------------------------------
+Subject to the Supplemental Evaluation-Only Terms in Section 2 below, the
+publicly visible Benchmark Materials are made available under the Creative
+Commons Attribution-NonCommercial-NoDerivatives 4.0 International License
+("CC BY-NC-ND 4.0"):
+https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
+
+Under CC BY-NC-ND 4.0, You may download and run the Benchmark Materials for
+non-commercial academic research and internal benchmarking evaluation, provided
+that You give appropriate credit to ByteGenie (linking to
+https://github.com/byte-genie/semantic-modelling-benchmarks), do not use the
+Benchmark Materials for commercial purposes, and do not distribute modified or
+derivative versions of the Benchmark Materials.
+
+2. Supplemental Evaluation-Only & Confidentiality Terms
+-------------------------------------------------------
+In addition to the restrictions of CC BY-NC-ND 4.0, any access to or use of the
+Benchmark Materials (including any decryption key `SMBENCH_GOLD_KEY` issued by
+ByteGenie) is strictly conditioned on all of the following:
+
+(a) Evaluation Use Only — No Model Training or Product Development:
+    You may use the Benchmark Materials solely to measure and report benchmark
+    performance. You may NOT include, ingest, or use any portion of the
+    Benchmark Materials (including questions, table schemas, business rules, or
+    decrypted reference queries) to train, pretrain, fine-tune, distill,
+    prompt-optimize, synthesize training data for, or otherwise develop or
+    improve any machine-learning model, automated agent, semantic-layer
+    product, or commercial service.
+
+(b) Strict Confidentiality of `SMBENCH_GOLD_KEY` & Decrypted Reference Queries:
+    If ByteGenie grants You an evaluation key (`SMBENCH_GOLD_KEY`), that key is
+    issued personally to You and Your stated organization for internal
+    verification only. You may NOT publish, commit, log, share, sublicense, or
+    redistribute `SMBENCH_GOLD_KEY` or any decrypted contents of
+    `gold_answers.enc` (or derived reference query outputs) in any public or
+    third-party repository, dataset, paper appendix, benchmark suite, or API.
+
+(c) No Reverse Engineering or Scraping for Redistribution:
+    Automated harvesting, repackaging, or mirroring of the Benchmark Materials
+    into external benchmark collections or datasets without prior written
+    authorization from ByteGenie is prohibited.
+
+3. Commercial Evaluation & Permissions
+--------------------------------------
+Organizations wishing to obtain commercial benchmarking rights or written
+permission beyond these terms may contact ByteGenie at info@byte-genie.com.

@@ -1,0 +1,1813 @@
+{
+  "dynamics_accounts": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_accounts.csv.gz",
+    "primary_key": [
+      "accountid"
+    ],
+    "unique_keys": [
+      [
+        "accountnumber"
+      ]
+    ],
+    "foreign_keys": [],
+    "columns": {
+      "accountid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "accountnumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "industrycode": {
+        "nullable": false,
+        "type": "string"
+      },
+      "address1_country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "address1_city": {
+        "nullable": false,
+        "type": "string"
+      },
+      "revenue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "creditlimit": {
+        "nullable": false,
+        "type": "real"
+      },
+      "creditonhold": {
+        "nullable": false,
+        "type": "boolean"
+      },
+      "paymentterms": {
+        "nullable": false,
+        "type": "string"
+      },
+      "owner_email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "statecode": {
+        "nullable": false,
+        "type": "string"
+      },
+      "createdon": {
+        "nullable": false,
+        "type": "string"
+      },
+      "modifiedon": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "dynamics_contacts": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_contacts.csv.gz",
+    "primary_key": [
+      "contactid"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "parentcustomerid"
+        ],
+        "ref_table": "dynamics_accounts",
+        "ref_columns": [
+          "accountid"
+        ]
+      }
+    ],
+    "columns": {
+      "contactid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "parentcustomerid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "accountnumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "fullname": {
+        "nullable": false,
+        "type": "string"
+      },
+      "emailaddress1": {
+        "nullable": false,
+        "type": "string"
+      },
+      "jobtitle": {
+        "nullable": false,
+        "type": "string"
+      },
+      "department": {
+        "nullable": false,
+        "type": "string"
+      },
+      "telephone1": {
+        "nullable": false,
+        "type": "string"
+      },
+      "address1_country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "statecode": {
+        "nullable": false,
+        "type": "string"
+      },
+      "createdon": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "dynamics_contracts": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_contracts.csv.gz",
+    "primary_key": [
+      "contract_id"
+    ],
+    "unique_keys": [
+      [
+        "contract_number"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "accountid"
+        ],
+        "ref_table": "dynamics_accounts",
+        "ref_columns": [
+          "accountid"
+        ]
+      }
+    ],
+    "columns": {
+      "contract_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "contract_number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "accountid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "accountnumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "owner_email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "contract_type": {
+        "nullable": false,
+        "type": "string"
+      },
+      "start_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "end_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "days_to_expiry": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "annual_contract_value": {
+        "nullable": false,
+        "type": "real"
+      },
+      "monthly_recognized_revenue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "monthly_service_cost": {
+        "nullable": false,
+        "type": "real"
+      },
+      "sla_tier": {
+        "nullable": false,
+        "type": "string"
+      },
+      "sla_target_hours": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "renewal_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "auto_renew": {
+        "nullable": false,
+        "type": "boolean"
+      },
+      "statecode": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "dynamics_inventory_spares": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_inventory_spares.csv.gz",
+    "primary_key": [
+      "sku"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [],
+    "columns": {
+      "sku": {
+        "nullable": false,
+        "type": "string"
+      },
+      "part_name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "category": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "warehouse_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "warehouse_location": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "quantity_on_hand": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "quantity_reserved": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "quantity_available": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "reorder_point": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "safety_stock": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "unit_cost": {
+        "nullable": false,
+        "type": "real"
+      },
+      "inventory_value_usd": {
+        "nullable": false,
+        "type": "real"
+      },
+      "stock_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "lead_time_days": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "updated_at": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "dynamics_invoices": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_invoices.csv.gz",
+    "primary_key": [
+      "invoiceid"
+    ],
+    "unique_keys": [
+      [
+        "invoicenumber"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "customerid"
+        ],
+        "ref_table": "dynamics_accounts",
+        "ref_columns": [
+          "accountid"
+        ]
+      },
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "dynamics_contracts",
+        "ref_columns": [
+          "contract_id"
+        ]
+      },
+      {
+        "columns": [
+          "salesorderid"
+        ],
+        "ref_table": "dynamics_salesorders",
+        "ref_columns": [
+          "salesorderid"
+        ]
+      }
+    ],
+    "columns": {
+      "invoiceid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "invoicenumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "customerid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "accountnumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "salesorderid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "contract_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "invoice_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "invoicedate": {
+        "nullable": false,
+        "type": "string"
+      },
+      "duedate": {
+        "nullable": false,
+        "type": "string"
+      },
+      "totallineitemamount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "totaldiscountamount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "totaltax": {
+        "nullable": false,
+        "type": "real"
+      },
+      "totalamount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "recognized_revenue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "cogs_amount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "gross_margin_amount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "amountpaid": {
+        "nullable": false,
+        "type": "real"
+      },
+      "balance_due": {
+        "nullable": false,
+        "type": "real"
+      },
+      "days_overdue": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "aging_bucket": {
+        "nullable": false,
+        "type": "string"
+      },
+      "statecode": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "dynamics_opportunities": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_opportunities.csv.gz",
+    "primary_key": [
+      "opportunityid"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "parentaccountid"
+        ],
+        "ref_table": "dynamics_accounts",
+        "ref_columns": [
+          "accountid"
+        ]
+      },
+      {
+        "columns": [
+          "parentcontactid"
+        ],
+        "ref_table": "dynamics_contacts",
+        "ref_columns": [
+          "contactid"
+        ]
+      }
+    ],
+    "columns": {
+      "opportunityid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "parentaccountid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "accountnumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "parentcontactid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "owner_email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "estimatedvalue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "actualvalue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "closeprobability": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "weighted_forecast": {
+        "nullable": false,
+        "type": "real"
+      },
+      "monthly_quota_target": {
+        "nullable": false,
+        "type": "real"
+      },
+      "stepname": {
+        "nullable": false,
+        "type": "string"
+      },
+      "statecode": {
+        "nullable": false,
+        "type": "string"
+      },
+      "close_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "estimatedclosedate": {
+        "nullable": false,
+        "type": "string"
+      },
+      "actualclosedate": {
+        "nullable": true,
+        "type": "string"
+      },
+      "createdon": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "dynamics_purchase_orders": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_purchase_orders.csv.gz",
+    "primary_key": [
+      "purchaseorderid"
+    ],
+    "unique_keys": [
+      [
+        "po_number"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "sku"
+        ],
+        "ref_table": "dynamics_inventory_spares",
+        "ref_columns": [
+          "sku"
+        ]
+      }
+    ],
+    "columns": {
+      "purchaseorderid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "po_number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "vendor_name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "vendor_country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "sku": {
+        "nullable": false,
+        "type": "string"
+      },
+      "part_name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "warehouse_location": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "ordered_qty": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "received_qty": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "outstanding_qty": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "unit_cost": {
+        "nullable": false,
+        "type": "real"
+      },
+      "total_po_amount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "order_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "order_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "promised_eta_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "revised_eta_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "delivery_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "statecode": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "dynamics_salesorders": {
+    "schema": "dynamics",
+    "connection": "dynamics_365",
+    "file": "dynamics_salesorders.csv.gz",
+    "primary_key": [
+      "salesorderid"
+    ],
+    "unique_keys": [
+      [
+        "ordernumber"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "customerid"
+        ],
+        "ref_table": "dynamics_accounts",
+        "ref_columns": [
+          "accountid"
+        ]
+      },
+      {
+        "columns": [
+          "contract_id"
+        ],
+        "ref_table": "dynamics_contracts",
+        "ref_columns": [
+          "contract_id"
+        ]
+      },
+      {
+        "columns": [
+          "sku"
+        ],
+        "ref_table": "dynamics_inventory_spares",
+        "ref_columns": [
+          "sku"
+        ]
+      },
+      {
+        "columns": [
+          "opportunityid"
+        ],
+        "ref_table": "dynamics_opportunities",
+        "ref_columns": [
+          "opportunityid"
+        ]
+      }
+    ],
+    "columns": {
+      "salesorderid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "ordernumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "customerid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "accountnumber": {
+        "nullable": false,
+        "type": "string"
+      },
+      "opportunityid": {
+        "nullable": false,
+        "type": "string"
+      },
+      "contract_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "owner_email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "sku": {
+        "nullable": false,
+        "type": "string"
+      },
+      "quantity": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "totallineitemamount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "totaldiscountamount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "totaltax": {
+        "nullable": false,
+        "type": "real"
+      },
+      "totalamount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "cogs_amount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "order_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "submitdate": {
+        "nullable": false,
+        "type": "string"
+      },
+      "promised_delivery_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "eta_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "actual_delivery_date": {
+        "nullable": true,
+        "type": "string"
+      },
+      "fulfillment_warehouse": {
+        "nullable": false,
+        "type": "string"
+      },
+      "carrier": {
+        "nullable": false,
+        "type": "string"
+      },
+      "delivery_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "statecode": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "hrstop_attendance": {
+    "schema": "hrstop",
+    "connection": "hrstop",
+    "file": "hrstop_attendance.csv.gz",
+    "primary_key": [
+      "attendance_id"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "department_id"
+        ],
+        "ref_table": "hrstop_departments",
+        "ref_columns": [
+          "department_id"
+        ]
+      },
+      {
+        "columns": [
+          "employee_id"
+        ],
+        "ref_table": "hrstop_employees",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    ],
+    "columns": {
+      "attendance_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "employee_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "department_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "attendance_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "attendance_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "scheduled_hours": {
+        "nullable": false,
+        "type": "real"
+      },
+      "hours_worked": {
+        "nullable": false,
+        "type": "real"
+      },
+      "overtime_hours": {
+        "nullable": false,
+        "type": "real"
+      },
+      "late_minutes": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "shift_code": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "hrstop_departments": {
+    "schema": "hrstop",
+    "connection": "hrstop",
+    "file": "hrstop_departments.csv.gz",
+    "primary_key": [
+      "department_id"
+    ],
+    "unique_keys": [
+      [
+        "cost_center_code"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "head_employee_id"
+        ],
+        "ref_table": "hrstop_employees",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    ],
+    "columns": {
+      "department_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "department_name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "cost_center_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "head_employee_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "headcount_budget": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "monthly_budget_usd": {
+        "nullable": false,
+        "type": "real"
+      },
+      "annual_budget_usd": {
+        "nullable": false,
+        "type": "real"
+      },
+      "updated_at": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "hrstop_employees": {
+    "schema": "hrstop",
+    "connection": "hrstop",
+    "file": "hrstop_employees.csv.gz",
+    "primary_key": [
+      "employee_id"
+    ],
+    "unique_keys": [
+      [
+        "employee_code"
+      ],
+      [
+        "work_email"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "department_id"
+        ],
+        "ref_table": "hrstop_departments",
+        "ref_columns": [
+          "department_id"
+        ]
+      }
+    ],
+    "columns": {
+      "employee_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "employee_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "department_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "full_name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "work_email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "designation": {
+        "nullable": false,
+        "type": "string"
+      },
+      "role_category": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "work_location_country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "office_city": {
+        "nullable": false,
+        "type": "string"
+      },
+      "employment_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "date_of_joining": {
+        "nullable": false,
+        "type": "string"
+      },
+      "base_salary_monthly": {
+        "nullable": false,
+        "type": "real"
+      },
+      "monthly_sales_quota": {
+        "nullable": false,
+        "type": "real"
+      },
+      "annual_leave_entitlement": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "updated_at": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "hrstop_leaves": {
+    "schema": "hrstop",
+    "connection": "hrstop",
+    "file": "hrstop_leaves.csv.gz",
+    "primary_key": [
+      "leave_id"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "department_id"
+        ],
+        "ref_table": "hrstop_departments",
+        "ref_columns": [
+          "department_id"
+        ]
+      },
+      {
+        "columns": [
+          "employee_id"
+        ],
+        "ref_table": "hrstop_employees",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    ],
+    "columns": {
+      "leave_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "employee_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "department_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "leave_type": {
+        "nullable": false,
+        "type": "string"
+      },
+      "start_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "end_date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "leave_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "days_taken": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "remaining_leave_balance": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "approval_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "approver_email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "applied_on": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "hrstop_payroll": {
+    "schema": "hrstop",
+    "connection": "hrstop",
+    "file": "hrstop_payroll.csv.gz",
+    "primary_key": [
+      "payroll_id"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "department_id"
+        ],
+        "ref_table": "hrstop_departments",
+        "ref_columns": [
+          "department_id"
+        ]
+      },
+      {
+        "columns": [
+          "employee_id"
+        ],
+        "ref_table": "hrstop_employees",
+        "ref_columns": [
+          "employee_id"
+        ]
+      }
+    ],
+    "columns": {
+      "payroll_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "employee_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "department_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "pay_period_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "basic_pay": {
+        "nullable": false,
+        "type": "real"
+      },
+      "allowances": {
+        "nullable": false,
+        "type": "real"
+      },
+      "variable_incentive": {
+        "nullable": false,
+        "type": "real"
+      },
+      "overtime_pay": {
+        "nullable": false,
+        "type": "real"
+      },
+      "gross_earnings": {
+        "nullable": false,
+        "type": "real"
+      },
+      "tax_deduction": {
+        "nullable": false,
+        "type": "real"
+      },
+      "benefit_deduction": {
+        "nullable": false,
+        "type": "real"
+      },
+      "total_deductions": {
+        "nullable": false,
+        "type": "real"
+      },
+      "net_pay": {
+        "nullable": false,
+        "type": "real"
+      },
+      "payment_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "payment_date": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "zoho_accounts": {
+    "schema": "zoho",
+    "connection": "zoho_crm",
+    "file": "zoho_accounts.csv.gz",
+    "primary_key": [
+      "id"
+    ],
+    "unique_keys": [
+      [
+        "Account_Number"
+      ]
+    ],
+    "foreign_keys": [],
+    "columns": {
+      "id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Company_Code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Industry": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Billing_Country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Billing_City": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Annual_Revenue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Credit_Limit": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Owner_Email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Modified_Time": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "zoho_contacts": {
+    "schema": "zoho",
+    "connection": "zoho_crm",
+    "file": "zoho_contacts.csv.gz",
+    "primary_key": [
+      "id"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "Account_Id"
+        ],
+        "ref_table": "zoho_accounts",
+        "ref_columns": [
+          "id"
+        ]
+      }
+    ],
+    "columns": {
+      "id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Full_Name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Title": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Department": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Phone": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Mailing_Country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Modified_Time": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "zoho_deals": {
+    "schema": "zoho",
+    "connection": "zoho_crm",
+    "file": "zoho_deals.csv.gz",
+    "primary_key": [
+      "id"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "Account_Id"
+        ],
+        "ref_table": "zoho_accounts",
+        "ref_columns": [
+          "id"
+        ]
+      }
+    ],
+    "columns": {
+      "id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Deal_Name": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Company_Code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Owner_Email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Stage": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Amount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Probability": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "Weighted_Amount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Monthly_Target": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Expected_Revenue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Service_Cost_Estimate": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Closing_Month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Closing_Date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Created_Time": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Modified_Time": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "zoho_invoices": {
+    "schema": "zoho",
+    "connection": "zoho_crm",
+    "file": "zoho_invoices.csv.gz",
+    "primary_key": [
+      "id"
+    ],
+    "unique_keys": [
+      [
+        "Invoice_Number"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "Account_Id"
+        ],
+        "ref_table": "zoho_accounts",
+        "ref_columns": [
+          "id"
+        ]
+      },
+      {
+        "columns": [
+          "Deal_Id"
+        ],
+        "ref_table": "zoho_deals",
+        "ref_columns": [
+          "id"
+        ]
+      },
+      {
+        "columns": [
+          "Quote_Id"
+        ],
+        "ref_table": "zoho_quotes",
+        "ref_columns": [
+          "id"
+        ]
+      }
+    ],
+    "columns": {
+      "id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Deal_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Quote_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Invoice_Number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Company_Code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Invoice_Month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Invoice_Date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Due_Date": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Sub_Total": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Discount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Tax": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Grand_Total": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Recognized_Revenue": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Direct_Cost": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Gross_Margin": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Amount_Paid": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Balance_Due": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Days_Overdue": {
+        "nullable": false,
+        "type": "integer"
+      },
+      "Aging_Bucket": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Status": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "zoho_quotes": {
+    "schema": "zoho",
+    "connection": "zoho_crm",
+    "file": "zoho_quotes.csv.gz",
+    "primary_key": [
+      "id"
+    ],
+    "unique_keys": [],
+    "foreign_keys": [
+      {
+        "columns": [
+          "Account_Id"
+        ],
+        "ref_table": "zoho_accounts",
+        "ref_columns": [
+          "id"
+        ]
+      },
+      {
+        "columns": [
+          "Deal_Id"
+        ],
+        "ref_table": "zoho_deals",
+        "ref_columns": [
+          "id"
+        ]
+      }
+    ],
+    "columns": {
+      "id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Deal_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Subject": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Quote_Stage": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Sub_Total": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Discount": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Discount_Pct": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Tax": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Grand_Total": {
+        "nullable": false,
+        "type": "real"
+      },
+      "Valid_Till": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Owner_Email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Modified_Time": {
+        "nullable": false,
+        "type": "string"
+      }
+    }
+  },
+  "zoho_service_tickets": {
+    "schema": "zoho",
+    "connection": "zoho_crm",
+    "file": "zoho_service_tickets.csv.gz",
+    "primary_key": [
+      "ticket_id"
+    ],
+    "unique_keys": [
+      [
+        "ticket_number"
+      ]
+    ],
+    "foreign_keys": [
+      {
+        "columns": [
+          "Account_Id"
+        ],
+        "ref_table": "zoho_accounts",
+        "ref_columns": [
+          "id"
+        ]
+      }
+    ],
+    "columns": {
+      "ticket_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "ticket_number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "Account_Number": {
+        "nullable": false,
+        "type": "string"
+      },
+      "contract_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "required_spare_sku": {
+        "nullable": false,
+        "type": "string"
+      },
+      "assigned_employee_id": {
+        "nullable": false,
+        "type": "string"
+      },
+      "assigned_email": {
+        "nullable": false,
+        "type": "string"
+      },
+      "company_code": {
+        "nullable": false,
+        "type": "string"
+      },
+      "country": {
+        "nullable": false,
+        "type": "string"
+      },
+      "subject": {
+        "nullable": false,
+        "type": "string"
+      },
+      "category": {
+        "nullable": false,
+        "type": "string"
+      },
+      "priority": {
+        "nullable": false,
+        "type": "string"
+      },
+      "status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "created_month": {
+        "nullable": false,
+        "type": "string"
+      },
+      "created_time": {
+        "nullable": false,
+        "type": "string"
+      },
+      "sla_target_hours": {
+        "nullable": false,
+        "type": "real"
+      },
+      "sla_due_time": {
+        "nullable": false,
+        "type": "string"
+      },
+      "resolved_time": {
+        "nullable": true,
+        "type": "string"
+      },
+      "age_hours": {
+        "nullable": false,
+        "type": "real"
+      },
+      "hours_to_sla_breach": {
+        "nullable": false,
+        "type": "real"
+      },
+      "sla_status": {
+        "nullable": false,
+        "type": "string"
+      },
+      "customer_satisfaction_score": {
+        "nullable": true,
+        "type": "integer"
+      }
+    }
+  }
+}

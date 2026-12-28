@@ -1,0 +1,15 @@
+.env
+.gold_key
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local decompressed exports and scratch workspaces
+data/
+runs/*/.raw_tokens_backup/

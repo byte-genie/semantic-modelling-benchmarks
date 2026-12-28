@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "semantic-modelling-benchmarks"
+version = "0.1.0"
+description = "Open enterprise cross-SaaS BI and semantic-layer benchmark comparing ByteGenie semantic models against NVIDIA auto-ontology and frontier agentic LLMs on accuracy, Net Reliability, warehouse privacy, and cost."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+keywords = [
+    "semantic-layer",
+    "semantic-modeling",
+    "business-ontology",
+    "text-to-sql",
+    "nl2sql",
+    "bi-benchmark",
+    "enterprise-bi",
+    "genbi",
+    "auto-ontology",
+    "agentic-ai",
+    "sql-evaluation",
+]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "mysql-connector-python>=9.0.0",
+    "psycopg2-binary>=2.9.9",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.1",
+    "requests>=2.32.0",
+    "sqlglot>=25.20.0",
+]
+
+[project.urls]
+Homepage = "https://www.byte-genie.com"
+Documentation = "https://docs.byte-genie.com"
+Repository = "https://github.com/byte-genie/semantic-modelling-benchmarks"
+Issues = "https://github.com/byte-genie/semantic-modelling-benchmarks/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smbench", "benchmarks"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
