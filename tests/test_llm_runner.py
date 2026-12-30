@@ -196,3 +196,15 @@ def test_compare_results_generates_scorecard_with_head_to_head_flips(tmp_path: P
     assert "auto_ontology_rules (Gemini 4 Neon)" in md
     assert "50.0%" in md
     assert "WIN" in md and "dynamics-zoho-hrstop-dzh_01" in md
+
+
+def test_codex_reasoning_effort_is_explicit_and_optional() -> None:
+    from scripts.compare_results import format_arm_label
+    from smbench.llm_runner import build_agent_cli_command
+
+    model = "gpt-6.3-astra"
+    cmd = build_agent_cli_command("codex", "task", model=model, codex_effort="medium")
+    assert cmd[:4] == ["codex", "exec", "-c", 'model_reasoning_effort="medium"']
+    assert "-c" not in build_agent_cli_command("codex", "task", model=model)
+    rows = {"q": {"model": model, "reasoning_effort": "medium"}}
+    assert format_arm_label("codex_agentic", rows) == "codex_agentic (GPT-6.3 Astra, medium reasoning)"

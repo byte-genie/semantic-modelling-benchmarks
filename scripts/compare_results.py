@@ -101,6 +101,9 @@ def format_arm_label(stem: str, records_by_id: dict[str, dict[str, Any]]) -> str
         if not pretty and raw_model and not raw_model.endswith("-default"):
             pretty = raw_model.replace("-", " ").title()
         if pretty:
+            effort = sample.get("reasoning_effort")
+            if low.startswith("codex") and effort:
+                pretty += f", {effort} reasoning"
             return f"{stem} ({pretty})"
         return stem
 
