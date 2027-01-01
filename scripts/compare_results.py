@@ -89,7 +89,8 @@ def format_arm_label(stem: str, records_by_id: dict[str, dict[str, Any]]) -> str
             elif low == "bytegenie_large":
                 tier = "large"
         if tier in {"nano", "small", "medium", "large"}:
-            return f"bytegenie ({tier.capitalize()})"
+            version = str(sample.get("model_version") or "").strip()
+            return f"bytegenie ({tier.capitalize()}{f', v{version}' if version else ''})"
         return stem
 
     if low.startswith(("codex", "gemini", "claude")):

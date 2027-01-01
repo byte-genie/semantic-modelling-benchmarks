@@ -260,3 +260,7 @@ def test_auto_ontology_build_manifest_loaded_in_scorecard(tmp_path, monkeypatch)
     )
     assert cr.format_arm_label("bytegenie_medium", {"t1": {"tier": "medium"}}) == "bytegenie (Medium)"
     assert cr.format_arm_label("bytegenie_small", {"t1": {"tier": "small"}}) == "bytegenie (Small)"
+    assert (
+        cr.format_arm_label("bytegenie_small", {"t1": {"tier": "small", "model_version": "1.0"}})
+        == "bytegenie (Small, v1.0)"
+    )
