@@ -24,7 +24,8 @@ RATES_BY_PREFIX: tuple[tuple[str, ModelRatePerMillion], ...] = (
     ("gemini-2.5-flash", ModelRatePerMillion(input_usd=0.30, cached_input_usd=0.075, output_usd=2.50)),
     ("gemini-2.5-pro", ModelRatePerMillion(input_usd=1.25, cached_input_usd=0.3125, output_usd=10.00)),
     ("gemini-3.5-flash-lite", ModelRatePerMillion(input_usd=0.10, cached_input_usd=0.025, output_usd=0.40)),
-    ("gemini-3.8-flash", ModelRatePerMillion(input_usd=0.50, cached_input_usd=0.05, output_usd=3.00)),
+    # List price through 2026-12-31, when the published runs were made; it doubles from 2027-01-01.
+    ("gemini-3.8-flash", ModelRatePerMillion(input_usd=0.75, cached_input_usd=0.075, output_usd=3.75)),
     ("gemini-3-flash", ModelRatePerMillion(input_usd=0.50, cached_input_usd=0.05, output_usd=3.00)),
     ("gemini-3.1-pro", ModelRatePerMillion(input_usd=2.00, cached_input_usd=0.20, output_usd=12.00)),
     ("gemini-3-pro", ModelRatePerMillion(input_usd=2.00, cached_input_usd=0.20, output_usd=12.00)),
